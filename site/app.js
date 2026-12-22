@@ -66,12 +66,15 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp01 = (t) => Math.max(0, Math.min(1, t));
   const PERIOD = 10;
-  let rippled = -1, visible = true;
+  let rippled = -1, visible = true, resized = false;
+  // Positions are in px, so redo them after a resize (rotating, folding) even while off screen.
+  addEventListener('resize', () => { resized = true; ripple.style.removeProperty('left'); });
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(desk);
 
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!visible) return;
+    if (!visible && !resized) return;
+    resized = false;
     const d = desk.getBoundingClientRect(), m = mac.getBoundingClientRect(), p = pc.getBoundingClientRect();
     const M = { l: m.left - d.left, t: m.top - d.top, w: m.width, h: m.height };
     const P = { l: p.left - d.left, t: p.top - d.top, w: p.width, h: p.height };

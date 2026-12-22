@@ -46,6 +46,7 @@ kbd {
 nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
 nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
 nav a:hover { color: var(--ink); }
+nav .gh { padding: 11px; margin: -11px; }
 nav .gh svg { width: 22px; height: 22px; display: block; }
 @media (max-width: 560px) { nav a:not(.gh) { display: none; } }
 
@@ -81,6 +82,9 @@ h1 .ch { display: inline-block; opacity: 0; transform: translateY(.35em) rotate(
 .btn.primary:hover svg { animation: nudge .6s ease; }
 @keyframes nudge { 50% { transform: translateY(3px); } }
 .fine { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* The animated demo must never widen the page. */
+main { overflow-x: clip; }
 
 /* Demo desk */
 .demo { padding: 40px 0 24px; }
